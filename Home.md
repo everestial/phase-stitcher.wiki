@@ -44,10 +44,12 @@ Code in **example 03** will pick samples `MA605,MA625` as maternal background va
 
 ### **1. Interpreting data from example03 -**
 
-with script:\
-`python3 phase-Stitcher_v1.1.py --nt 1 --input test_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3`
+with script:
+```
+python3 phase-Stitcher_v1.1.py --nt 1 --input test_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
+```
 
-**Initial phase state of sample `ms02g` in input file:**
+**Initial phase state of sample `ms02g` in input file is:**
 ```
 ms02g_PI	ms02g_PG_al
 9	C|T
@@ -63,7 +65,7 @@ ms02g_PI	ms02g_PG_al
 ```
 <br>
 
-**Segregated phase state of sample `ms02g` (with computed LOD) in output file:**
+**Segregated phase state of sample `ms02g` (with computed LOD) in output files are:**
 ```
 ## result in long format
 contig	pos	ref	all-alleles	ms02g_PI	ms02g_PG_al	lods	My_hap	Sp_hap
@@ -95,5 +97,5 @@ contig	pos_range	ms02g_PI	hap_left	hap_right	lods	My_hap	Sp_hap
 <br>
 
 
-### Note: When running recursive application of haplotype phase extension the phased haplotype of F1 hybrid may now be supplied as phased reference panel.
+### Note: When running recursive haplotype phase extension (in parents) the phased haplotype of F1 hybrid may now be supplied as phased reference panel.
 
