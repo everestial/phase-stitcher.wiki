@@ -2,10 +2,10 @@ Welcome to the pHASE-Stitcher wiki!
 <br>
 <br>
 
-## Part-A: Running `phase-Stitcher` 
+## Part-A: Running **phase-Stitcher** 
 
 ### Step 01: Prepare input files.
-Use the methods (Part-A: (Step 01-A)) from this page (https://github.com/everestial/phase-Extender/wiki/phase-Extender-Tutorial).  
+Use the methods (Part-A: Step 01-A) from this page (https://github.com/everestial/phase-Extender/wiki/phase-Extender-Tutorial).  
 <br>
 
 ### Step 02: Run phase-Stitcher.
