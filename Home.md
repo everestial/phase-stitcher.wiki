@@ -20,21 +20,29 @@ python3 phase-Stitcher_v1.1.py -h
   - **Example 01 (trio data set) -** \
 assuming, **ms02g** sample is f1 hybrid, **MA605** is mother and **Sp21** is the father. 
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input test_file01.txt --mat MA605 --pat Sp21 --f1_Sample ms02g --culLH maxSum --lods 3
+python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat MA605 --pat Sp21 --f1_Sample ms02g --culLH maxSum --lods 3
 ```
 <br>
 
   - **Example 02 -** when several samples are provided as maternal vs. paternal background.
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input test_file01.txt --mat MA605,MA622 --pat Sp21,Sp164 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
+python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat MA605,MA622 --pat Sp21,Sp164 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
 ```
 <br>
 
-  - **Example 03 -** maternal, paternal background can also be assigned by matching prefixes of several samples at once.
+  - **Example 03(a) -** maternal, paternal background can also be assigned by matching prefixes of several samples at once.
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input test_file01.txt --mat pre:MA6 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxPd --lods 3
+python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA6 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxPd --lods 3
 ```
-Code in **example 03** will pick samples `MA605,MA625` as maternal background variants and samples `Sp154,Sp164` as paternal background variants. It is also possible to provide multiple comma separated prefixes to control sample assignment to particular parental background. 
+Code in **example 03(a)** will pick samples `MA605,MA625` as maternal background variants and samples `Sp154,Sp164` as paternal background variants. It is also possible to provide multiple comma separated prefixes to control sample assignment to particular parental background. 
+
+<br>
+
+  - **Example 03(b) -** with larger dataset
+```
+python3 phase-Stitcher_v1.1.py --nt 1 --input example_02/haplotype_file02.txt --mat pre:MA,Nc --pat pre:Sp --f1_Sample ms02g --culLH maxPd --lods 25
+```
+Code in **example 03(b)** will pick all **Mayodan samples as maternal background** variants and all **Spiterstulen samples as paternal background** variants. 
 
 <br>
 <br>
@@ -46,7 +54,7 @@ Code in **example 03** will pick samples `MA605,MA625` as maternal background va
 
 with script:
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input test_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
+python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
 ```
 
 **Initial phase state of sample `ms02g` in input file is:**
@@ -87,11 +95,11 @@ contig	pos_range	ms02g_PI	hap_left	hap_right	lods	My_hap	Sp_hap
 ```
 <br>
 
-**What does this tell us?**
+**What does the results tell us?**
   - We used `maxSum` as a method to estimate the likelihood and set cutoff threshold at `3` to segregate the haplotype.
   - Since, the **|computed lods|** > **lods threshold** phase-Stitcher proceeds with haplotype segregation for the given RBphased haplotype.
   - Since, the **compute lods** is a negative value, the left haplotype is assigned to paternal and right haplotype is assigned to maternal background.
-  - So, if **|computed lods|** < **lods threshold** the haplotype block won't be segregated into maternal vs. paternal background.
+  - If **|computed lods|** < **lods threshold** the haplotype block won't be segregated into maternal vs. paternal background.
   
 <br>
 <br>
