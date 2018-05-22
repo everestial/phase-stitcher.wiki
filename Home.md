@@ -49,6 +49,7 @@ Code in **example 03(b)** will pick all **Mayodan samples as maternal background
   - **Example 03(c) -** Use `--hapStats yes` to include the descriptive statistics of the final haplotype file.
 ```
 python3 phase-Stitcher.py --nt 1 --input example_02/haplotype_file02.txt --mat pre:MA,Nc --pat pre:Sp --f1Sample ms02g --culLH maxPd --lods 25 --hapStats yes --outPatMatID Sp,My
+```
 
 <br>
 <br>
@@ -59,6 +60,7 @@ python3 phase-Stitcher.py --nt 1 --input example_02/haplotype_file02.txt --mat p
 ### **1. Interpreting data from example03 -**
 
 with script:
+
 ```
 python3 phase-Stitcher.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --outPatMatID Sp,My --culLH maxSum --lods 3
 ```
@@ -80,6 +82,7 @@ ms02g_PI	ms02g_PG_al
 <br>
 
 **Segregated (final) phase state of sample `ms02g` (with computed LOD) in output files are:**
+
 ```
 ## result in long format
 CHROM	POS	REF	all-alleles	ms02g:PI	ms02g:PG_al	log2odds	Sp_hap	My_hap
@@ -94,14 +97,17 @@ CHROM	POS	REF	all-alleles	ms02g:PI	ms02g:PG_al	log2odds	Sp_hap	My_hap
 2	14689688	T	T,C	9	C|T	6.89	C	T
 2	14689691	T	T,C	9	C|T	6.89	C	T
 
+
 ## result in wide format
 CHROM	POS_Range	ms02g:PI	hap_left	hap_right	log2odds	Sp_hap	My_hap
 2	14689421-14689691	9	C-C-C-T-T-C-A-G-C-C	T-A-T-C-C-C-A-A-T-T	6.89	C-C-C-T-T-C-A-G-C-C	T-A-T-C-C-C-A-A-T-T
+
 
 ## statistics of the final haplotype
 CHROM	phasedBlock	unphasedBlock	numVarsInPhasedBlock	numVarsInUnPhasedBlock	log2oddsInPhasedBlock	log2oddsInUnPhasedBlock	totalNumOfBlock	totalNumOfVars
 2	9	.	10	.	6.89	.	1	10
 ```
+
 <br>
 
 **What does the results tell us?**
@@ -112,7 +118,6 @@ CHROM	phasedBlock	unphasedBlock	numVarsInPhasedBlock	numVarsInUnPhasedBlock	log2
   
 <br>
 <br>
-
 
 ### Note: When running recursive haplotype phase extension (in parents) the phased haplotype of F1 hybrid may now be supplied as phased reference panel.
 
