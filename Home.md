@@ -13,26 +13,26 @@ Note: Parameters that are not called are set at default value.
 
   - **Call for help -**
 ```
-python3 phase-Stitcher_v1.1.py -h
+python3 phase-Stitcher.py -h
 ```
 <br>
     
   - **Example 01 (trio data set) -** \
 assuming, **ms02g** sample is f1 hybrid, **MA605** is mother and **Sp21** is the father. 
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat MA605 --pat Sp21 --f1_Sample ms02g --culLH maxSum --lods 3
+python3 phase-Stitcher.py --nt 1 --input example_01/haplotype_file01.txt --mat MA605 --pat Sp21 --f1Sample ms02g --culLH maxSum --lods 3
 ```
 <br>
 
   - **Example 02 -** when several samples are provided as maternal vs. paternal background.
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat MA605,MA622 --pat Sp21,Sp164 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
+python3 phase-Stitcher.py --nt 1 --input example_01/haplotype_file01.txt --mat MA605,MA622 --pat Sp21,Sp164 --f1Sample ms02g --outPatMatID Sp,My --culLH maxSum --lods 3
 ```
 <br>
 
   - **Example 03(a) -** maternal, paternal background can also be assigned by matching prefixes of several samples at once.
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA6 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxPd --lods 3
+python3 phase-Stitcher.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA6 --pat pre:Sp1 --f1Sample ms02g --outPatMatID Sp,My --culLH maxPd --lods 3
 ```
 Code in **example 03(a)** will pick samples `MA605,MA625` as maternal background variants and samples `Sp154,Sp164` as paternal background variants. It is also possible to provide multiple comma separated prefixes to control sample assignment to particular parental background. 
 
@@ -40,9 +40,15 @@ Code in **example 03(a)** will pick samples `MA605,MA625` as maternal background
 
   - **Example 03(b) -** with larger dataset
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input example_02/haplotype_file02.txt --mat pre:MA,Nc --pat pre:Sp --f1_Sample ms02g --culLH maxPd --lods 25
+python3 phase-Stitcher.py --nt 1 --input example_02/haplotype_file02.txt --mat pre:MA,Nc --pat pre:Sp --f1Sample ms02g --culLH maxPd --lods 25
 ```
 Code in **example 03(b)** will pick all **Mayodan samples as maternal background** variants and all **Spiterstulen samples as paternal background** variants. 
+
+<br>
+
+  - **Example 03(c) -** Use `--hapStats yes` to include the descriptive statistics of the final haplotype file.
+```
+python3 phase-Stitcher.py --nt 1 --input example_02/haplotype_file02.txt --mat pre:MA,Nc --pat pre:Sp --f1Sample ms02g --culLH maxPd --lods 25 --hapStats yes --outPatMatID Sp,My
 
 <br>
 <br>
@@ -54,7 +60,7 @@ Code in **example 03(b)** will pick all **Mayodan samples as maternal background
 
 with script:
 ```
-python3 phase-Stitcher_v1.1.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --MatPat_ID My,Sp --culLH maxSum --lods 3
+python3 phase-Stitcher.py --nt 1 --input example_01/haplotype_file01.txt --mat pre:MA62 --pat pre:Sp1 --f1_Sample ms02g --outPatMatID Sp,My --culLH maxSum --lods 3
 ```
 
 **Initial phase state of sample `ms02g` in input file is:**
@@ -73,25 +79,28 @@ ms02g_PI	ms02g_PG_al
 ```
 <br>
 
-**Segregated phase state of sample `ms02g` (with computed LOD) in output files are:**
+**Segregated (final) phase state of sample `ms02g` (with computed LOD) in output files are:**
 ```
 ## result in long format
-contig	pos	ref	all-alleles	ms02g_PI	ms02g_PG_al	lods	My_hap	Sp_hap
-2	14689421	T	T,C	9	C|T	-6.89	T	C
-2	14689451	A	A,C	9	C|A	-6.89	A	C
-2	14689538	T	T,C	9	C|T	-6.89	T	C
-2	14689544	C	C,T	9	T|C	-6.89	C	T
-2	14689583	C	C,T	9	T|C	-6.89	C	T
-2	14689641	C	C,A	9	C|C	-6.89	C	C
-2	14689652	A	A,T	9	A|A	-6.89	A	A
-2	14689658	A	A,G	9	G|A	-6.89	A	G
-2	14689688	T	T,C	9	C|T	-6.89	T	C
-2	14689691	T	T,C	9	C|T	-6.89	T	C
-
+CHROM	POS	REF	all-alleles	ms02g:PI	ms02g:PG_al	log2odds	Sp_hap	My_hap
+2	14689421	T	T,C	9	C|T	6.89	C	T
+2	14689451	A	A,C	9	C|A	6.89	C	A
+2	14689538	T	T,C	9	C|T	6.89	C	T
+2	14689544	C	C,T	9	T|C	6.89	T	C
+2	14689583	C	C,T	9	T|C	6.89	T	C
+2	14689641	C	C,A	9	C|C	6.89	C	C
+2	14689652	A	A,T	9	A|A	6.89	A	A
+2	14689658	A	A,G	9	G|A	6.89	G	A
+2	14689688	T	T,C	9	C|T	6.89	C	T
+2	14689691	T	T,C	9	C|T	6.89	C	T
 
 ## result in wide format
-contig	pos_range	ms02g_PI	hap_left	hap_right	lods	My_hap	Sp_hap
-2	14689421-14689691	9	C-C-C-T-T-C-A-G-C-C	T-A-T-C-C-C-A-A-T-T	-6.89	T-A-T-C-C-C-A-A-T-T	C-C-C-T-T-C-A-G-C-C
+CHROM	POS_Range	ms02g:PI	hap_left	hap_right	log2odds	Sp_hap	My_hap
+2	14689421-14689691	9	C-C-C-T-T-C-A-G-C-C	T-A-T-C-C-C-A-A-T-T	6.89	C-C-C-T-T-C-A-G-C-C	T-A-T-C-C-C-A-A-T-T
+
+## statistics of the final haplotype
+CHROM	phasedBlock	unphasedBlock	numVarsInPhasedBlock	numVarsInUnPhasedBlock	log2oddsInPhasedBlock	log2oddsInUnPhasedBlock	totalNumOfBlock	totalNumOfVars
+2	9	.	10	.	6.89	.	1	10
 ```
 <br>
 
